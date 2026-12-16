@@ -148,9 +148,9 @@ def cmd_ghsl():
         rgb[water & (b < 0.05)] = (176, 207, 222)
         rgb[~region] = (236, 238, 240)
         im = Image.fromarray(rgb.astype("u1")).resize((420, round(b.shape[0] * 420 / b.shape[1])), Image.BOX)
-        canvas = Image.new("RGB", (420, im.size[1] + 56), "white"); canvas.paste(im, (0, 56))
+        canvas = Image.new("RGB", (420, im.size[1] + 76), "white"); canvas.paste(im, (0, 76))
         d = ImageDraw.Draw(canvas)
-        d.text((8, 4), str(e), font=font(30), fill=INK); d.text((8 + d.textlength(str(e), font=font(30)) + 10, 14), note, font=font(18, False), fill=(90, 100, 110))
+        d.text((8, 4), str(e), font=font(32), fill=INK); d.text((8, 40), note, font=font(22, False), fill=(90, 100, 110))
         panels.append(canvas)
     W = sum(p.size[0] for p in panels) + 12 * (len(panels) - 1)
     out = Image.new("RGB", (W, panels[0].size[1] + 40), "white")
@@ -159,7 +159,7 @@ def cmd_ghsl():
         out.paste(p, (x, 0)); x += p.size[0] + 12
     d = ImageDraw.Draw(out)
     d.text((8, out.size[1] - 30), "Built-up surface share of each 100 m cell, GHSL GHS-BUILT-S R2023A (European Commission, JRC); water from Landsat. taza.ae",
-           font=font(17, False), fill=(90, 100, 110))
+           font=font(22, False), fill=(90, 100, 110))
     out.save(os.path.join(IMG, "built-up-epochs.png"), optimize=True)
     print("built-up-epochs.png", os.path.getsize(os.path.join(IMG, "built-up-epochs.png")) // 1024, "KB")
 

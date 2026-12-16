@@ -1,5 +1,5 @@
 <!--hf-->
-<p align="center"><a href="https://github.com/taza-ae/dubai-from-space"><img src="img/cover.png" alt="Dubai from space: the same stretch of coast as desert and as city, with vegetation seen from space in green. By Taza." width="100%"></a></p>
+<p align="center"><a href="https://github.com/taza-ae/dubai-from-space"><img src="img/cover.png" alt="Dubai from space by Taza: an illustrated octopus studies a tray garden that turns from desert dunes to green park, holding a model satellite. Five times more green seen from space than in the late 1980s." width="100%"></a></p>
 <!--/hf-->
 
 # Dubai from space: green area and built-up surface
@@ -113,8 +113,8 @@ Research by Taza: https://taza.ae/research/.
 
 <div dir="rtl" lang="ar">
 
-نمت المساحة الخضراء في دبي نحو خمسة أضعاف، من نحو 29 كم² سنوياً في 1987–1989 إلى نحو 163 كم² سنوياً في
-2021–2023، وفق صور لاندسات في موسم الجفاف (الغطاء النباتي بمؤشر NDVI أعلى من 0.20). وارتفعت مساحة الأرض المغطاة
+نمت المساحة الخضراء في دبي نحو خمسة أضعاف، من نحو 29 كم² سنوياً بين عامي 1987 و1989 إلى نحو 163 كم² سنوياً بين عامي
+2021 و2023، وفق صور لاندسات في موسم الجفاف (الغطاء النباتي بمؤشر NDVI أعلى من 0.20). وارتفعت مساحة الأرض المغطاة
 بالمباني من 69 كم² في 1990 إلى 174 كم² في 2020 وفق بيانات GHSL. البيانات متاحة لكل سنة ولشبكة مربعات بطول 1 كم.
 
 </div>
