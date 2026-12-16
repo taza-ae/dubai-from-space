@@ -1,0 +1,37 @@
+# dubai-from-space
+
+> How the mainland Dubai emirate turned from sand into city and how green it became: green area for every dry season
+> from 1984 to 2026 (no clear Landsat scene exists for 1985) from Landsat 4, 5, 7, 8 and 9, and built-up surface for
+> every five-year epoch from 1975 to 2030 from the European Commission's GHSL, for the whole emirate and a 1 km grid.
+> Made by Taza (https://taza.ae).
+
+Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Credit line: Source: Taza (https://taza.ae), dubai-from-space. Please link to https://taza.ae when you use or quote it.
+Licence: data, pictures and text CC BY 4.0; code MIT. Landsat imagery courtesy of the U.S. Geological Survey; GHSL
+GHS-BUILT-S R2023A, (c) European Union, CC BY 4.0.
+
+## Files
+
+- [data/green_by_year.csv](https://github.com/taza-ae/dubai-from-space/blob/main/data/green_by_year.csv): green km² per dry season, inside and outside the 2020 city footprint, share of land, three-year mean, clear dates, sensors
+- [data/threshold_sensitivity.csv](https://github.com/taza-ae/dubai-from-space/blob/main/data/threshold_sensitivity.csv): area above NDVI 0.15 to 0.40 per year
+- [data/built_by_epoch.csv](https://github.com/taza-ae/dubai-from-space/blob/main/data/built_by_epoch.csv): GHSL built-up km² per epoch with kind = observed, interpolated or projected
+- [data/grid/](https://github.com/taza-ae/dubai-from-space/tree/main/data/grid): the same per 1 km square, hectares
+- [scenes.csv](https://github.com/taza-ae/dubai-from-space/blob/main/scenes.csv): every Landsat scene used
+- [FACTS.md](https://github.com/taza-ae/dubai-from-space/blob/main/FACTS.md): ten facts with periods and sources
+- [METHOD.md](https://github.com/taza-ae/dubai-from-space/blob/main/METHOD.md): method, tests and limits
+
+## Key figures
+
+Green area (Landsat, dry season, NDVI above 0.20), three-year means: 29 km² in 1987–89, 163 km² in 2021–23, about
+five times more; 4.9 to 5.7 times at any threshold from 0.15 to 0.35. Inside the city 15 to 96 km², outside 14 to
+66 km². Share of land 0.8% to 4.2%. Peak dry season 2024 (233 km²) after the April 2024 rains. Built-up surface
+(GHSL): 69 km² in 1990 and 118 km² in 2000 (observed), 174 km² in 2020 (interpolated); 2025 and 2030 are
+projections; 1975 is too high for Dubai because it already shows Jebel Ali port, built 1977-79.
+
+"Green" means 30 m pixels where vegetation is strong enough to be seen from space, not tree canopy; ESA WorldCover
+finds two to three times less with its 10 m classes. Single years move by about 10%; use the three-year mean.
+
+## About Taza
+
+Taza (https://taza.ae) makes a free map of Dubai home sale and rent prices built on open Dubai Land Department
+records. Research: https://taza.ae/research/ · Data sources: https://taza.ae/data-sources/

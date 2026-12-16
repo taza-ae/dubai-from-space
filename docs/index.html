@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai from space: compare any two years · Taza</title>
+<meta name="description" content="Slide between two Landsat pictures of Dubai, 1984 to today, with the green layer on or off. Open data from Taza.">
+<link rel="canonical" href="https://taza-ae.github.io/dubai-from-space/">
+<style>
+:root{--ink:#0c213c;--ink2:#41566b;--mint:#7fd6c2;--green:#2ecc71;--bg:#f6f4ee;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eef4;--ink2:#a9b8c6;--bg:#0b1f33;--card:#11283f}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1240px;margin:0 auto;padding:16px}
+h1{font-size:clamp(22px,4vw,34px);margin:4px 0 2px}
+.lead{color:var(--ink2);margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+label{font-weight:600;font-size:14px}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #9fb0bf;background:var(--card);color:var(--ink)}
+.toggle{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px}
+.stage{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;touch-action:none;user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.layer{position:absolute;inset:0}
+.layer img{position:absolute;inset:0}
+#right{clip-path:inset(0 0 0 50%)}
+.green{opacity:0;transition:opacity .2s}
+.show-green .green{opacity:1}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);cursor:ew-resize}
+.handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.tag{position:absolute;top:10px;padding:3px 10px;border-radius:14px;background:rgba(12,33,60,.82);color:#fff;font-weight:700;font-size:15px}
+.tag.l{left:10px}.tag.r{right:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fact{background:var(--card);border-radius:10px;padding:10px 12px}
+.fact b{font-size:22px}
+.note{color:var(--ink2);font-size:14px}
+a{color:inherit}
+footer{margin-top:18px;font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<h1>Dubai from space</h1>
+<p class="lead">Drag the handle to compare any two years. Each picture is a dry-season median of Landsat scenes, 30 m. Green marks vegetation (NDVI above 0.20).</p>
+<div class="bar">
+  <label>Left <select id="ya"></select></label>
+  <label>Right <select id="yb"></select></label>
+  <label class="toggle"><input type="checkbox" id="g"> Green layer</label>
+</div>
+<div class="stage" id="stage">
+  <img id="ia" alt="Dubai, left year, true colour">
+  <div class="layer"><img id="ga" class="green" alt=""></div>
+  <div class="layer" id="right"><img id="ib" alt="Dubai, right year, true colour"><img id="gb" class="green" alt=""></div>
+  <div class="handle" id="h"></div>
+  <span class="tag l" id="ta"></span><span class="tag r" id="tb"></span>
+</div>
+<div class="facts">
+  <div class="fact"><span id="fa"></span></div>
+  <div class="fact"><span id="fb"></span></div>
+</div>
+<p class="note" id="sensor"></p>
+<footer>
+<p>Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. <a href="https://taza.ae/">taza.ae</a></p>
+<p>Data and method: <a href="https://github.com/taza-ae/dubai-from-space">github.com/taza-ae/dubai-from-space</a>. Landsat images courtesy of the U.S. Geological Survey, read from Microsoft Planetary Computer. Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.</p>
+</footer>
+</main>
+<script>
+const DATA = /*DATA*/{"1984":{"g":13,"s":"L5","n":3,"w":"Apr-Nov"},"1986":{"g":23,"s":"L5","n":4,"w":"Apr-Nov"},"1987":{"g":26,"s":"L5","n":10,"w":"May-Oct"},"1988":{"g":31,"s":"L5","n":10,"w":"May-Oct"},"1989":{"g":31,"s":"L4+L5","n":10,"w":"May-Oct"},"1990":{"g":35,"s":"L4+L5","n":9,"w":"May-Oct"},"1991":{"g":34,"s":"L5","n":10,"w":"May-Oct"},"1992":{"g":38,"s":"L4+L5","n":10,"w":"May-Oct"},"1993":{"g":48,"s":"L5","n":10,"w":"May-Oct"},"1994":{"g":41,"s":"L5","n":9,"w":"May-Oct"},"1995":{"g":51,"s":"L5","n":10,"w":"May-Oct"},"1996":{"g":60,"s":"L5","n":10,"w":"May-Oct"},"1997":{"g":67,"s":"L5","n":10,"w":"May-Oct"},"1998":{"g":62,"s":"L5","n":10,"w":"May-Oct"},"1999":{"g":55,"s":"L5+L7","n":10,"w":"May-Oct"},"2000":{"g":53,"s":"L5+L7","n":10,"w":"May-Oct"},"2001":{"g":52,"s":"L5+L7","n":10,"w":"May-Oct"},"2002":{"g":57,"s":"L5+L7","n":8,"w":"May-Oct"},"2003":{"g":60,"s":"L7","n":3,"w":"Apr-Nov"},"2004":{"g":62,"s":"L7","n":10,"w":"May-Oct"},"2005":{"g":76,"s":"L7","n":8,"w":"May-Oct"},"2006":{"g":68,"s":"L7","n":7,"w":"May-Oct"},"2007":{"g":82,"s":"L7","n":9,"w":"May-Oct"},"2008":{"g":92,"s":"L5+L7","n":10,"w":"May-Oct"},"2009":{"g":102,"s":"L5+L7","n":10,"w":"May-Oct"},"2010":{"g":107,"s":"L7","n":8,"w":"May-Oct"},"2011":{"g":127,"s":"L7","n":5,"w":"May-Oct"},"2012":{"g":111,"s":"L7","n":10,"w":"May-Oct"},"2013":{"g":108,"s":"L8","n":9,"w":"May-Oct"},"2014":{"g":123,"s":"L8","n":10,"w":"May-Oct"},"2015":{"g":119,"s":"L8","n":10,"w":"May-Oct"},"2016":{"g":128,"s":"L8","n":10,"w":"May-Oct"},"2017":{"g":131,"s":"L8","n":10,"w":"May-Oct"},"2018":{"g":127,"s":"L8","n":10,"w":"May-Oct"},"2019":{"g":143,"s":"L8","n":10,"w":"May-Oct"},"2020":{"g":166,"s":"L8","n":10,"w":"May-Oct"},"2021":{"g":142,"s":"L8","n":10,"w":"May-Oct"},"2022":{"g":163,"s":"L8+L9","n":10,"w":"May-Oct"},"2023":{"g":182,"s":"L8+L9","n":10,"w":"May-Oct"},"2024":{"g":233,"s":"L8+L9","n":10,"w":"May-Oct"},"2025":{"g":194,"s":"L8+L9","n":10,"w":"May-Oct"},"2026":{"g":210,"s":"L8+L9","n":10,"w":"May-Oct"}}/*END*/;
+const years = Object.keys(DATA).map(Number).sort((a,b)=>a-b);
+const $ = id => document.getElementById(id);
+for (const s of [$("ya"), $("yb")]) for (const y of years) s.add(new Option(y, y));
+$("ya").value = years[0]; $("yb").value = years[years.length-1];
+function fact(y){const d=DATA[y];return `<b>${y}</b><br>${d.g.toLocaleString("en")} km² green<br><span class="note">${d.s}, ${d.n} dates${d.w==="Apr-Nov"?", Apr–Nov window":""}</span>`}
+function show(){
+  const a=$("ya").value,b=$("yb").value;
+  $("ia").src=`years/${a}.webp`;$("ib").src=`years/${b}.webp`;
+  $("ga").src=`green/${a}.png`;$("gb").src=`green/${b}.png`;
+  $("ta").textContent=a;$("tb").textContent=b;$("fa").innerHTML=fact(a);$("fb").innerHTML=fact(b);
+}
+let pos=50;
+function setPos(p){pos=Math.max(0,Math.min(100,p));$("right").style.clipPath=`inset(0 0 0 ${pos}%)`;$("h").style.left=pos+"%"}
+const st=$("stage");let drag=false;
+const at=e=>{const r=st.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)};
+st.addEventListener("pointerdown",e=>{drag=true;st.setPointerCapture(e.pointerId);at(e)});
+st.addEventListener("pointermove",e=>{if(drag)at(e)});
+st.addEventListener("pointerup",()=>drag=false);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")setPos(pos-2);if(e.key==="ArrowRight")setPos(pos+2)});
+$("ya").onchange=$("yb").onchange=show;
+$("g").onchange=()=>st.classList.toggle("show-green",$("g").checked);
+show();
+</script>
+</body>
+</html>

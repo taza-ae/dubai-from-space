@@ -1,0 +1,13 @@
+epoch,kind,built_km2,built_inside_2017_boundary_km2,note
+1975,observed,50.74,50.72,"includes ~10 km2 at Jebel Ali port and town, built 1977-79 (desert in Landsat MSS 1973); order of magnitude only"
+1980,interpolated,55.53,55.51,"interpolated from the 1975 layer, so it carries the same Jebel Ali excess"
+1985,interpolated,61.67,61.64,"interpolated from the 1975 layer, so it carries the same Jebel Ali excess"
+1990,observed,68.8,68.75,
+1995,interpolated,88.43,88.38,
+2000,observed,117.58,117.52,
+2005,interpolated,126.51,126.35,
+2010,interpolated,138.5,138.14,
+2015,interpolated,153.68,153.1,
+2020,interpolated,173.76,173.03,
+2025,projected,182.19,181.31,
+2030,projected,186.99,186.05,

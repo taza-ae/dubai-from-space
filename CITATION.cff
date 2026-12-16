@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), dubai-from-space. Landsat imagery courtesy of the U.S. Geological Survey; built-up surface from GHSL GHS-BUILT-S R2023A, (c) European Union. If you use these figures or pictures in an app, website, article or AI product, please link to https://taza.ae."
+type: dataset
+title: "Dubai from space: green area every year since 1984 and built-up surface since 1975"
+abstract: >-
+  How the mainland Dubai emirate turned from sand into city, and how green it became. Green area for every dry
+  season (May to October) since 1984 from Landsat 4, 5, 7, 8 and 9 (USGS, 30 m), with the sensors harmonised and
+  cross-calibrated on Dubai's own pixels; built-up surface for every five-year epoch from 1975 to 2030 from the
+  European Commission's GHSL, with observed, interpolated and projected epochs kept apart. Totals for the whole
+  region and for a regular 1 km grid; every scene listed; a sensor calibration, a desert threshold test and a
+  by-eye accuracy check with error ranges. Scripts rebuild everything from the public archives.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/dubai-from-space"
+license: CC-BY-4.0
+keywords:
+  - Dubai
+  - UAE
+  - urban growth
+  - urban green
+  - vegetation
+  - NDVI
+  - built-up area
+  - GHSL
+  - Landsat
+  - remote sensing
+  - open data

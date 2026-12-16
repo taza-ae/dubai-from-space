@@ -1,0 +1,18 @@
+# Changelog
+
+## v1.0.0
+
+First release.
+
+- `data/green_by_year.csv`: green area for every dry season, 1984 and 1986–2026 (1985 has no clear scene), split
+  inside and outside the 2020 city footprint, from Landsat 4, 5, 7, 8 and 9 with the sensors harmonised.
+- `data/threshold_sensitivity.csv`: area at six NDVI thresholds for every year.
+- `data/built_by_epoch.csv`: GHSL built-up surface for 12 epochs 1975–2030, observed, interpolated and projected kept apart.
+- `data/grid/`: both series for 5,226 squares of 1 km.
+- `scenes.csv`: 718 Landsat scenes.
+- `checks/`: sensor calibration, desert threshold test, blind eye check with error ranges, comparison with ESA
+  WorldCover and Impact Observatory, GHSL 1975 against Landsat MSS.
+- Pictures: animation of the city growing, a compare-two-years page in `docs/`, charts in light and dark, two plain
+  SVG charts in `figures/`.
+- `scripts/build.py`, `scripts/harmonise_check.py`, `scripts/checks.py` and `scripts/render.py` rebuild everything
+  from the public archives.

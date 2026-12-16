@@ -1,0 +1,5 @@
+year,points,mapped_green_km2,users_accuracy_green_pct,green_found_in_edge_stratum_pct,green_found_in_other_stratum_pct,estimated_green_km2,ci95_low_km2,ci95_high_km2,unsure
+1990,43,34.7,35.7,0.0,0.0,12.4,3.4,21.4,17
+2005,49,76.1,58.8,0.0,0.0,44.7,26.4,63.1,11
+2015,47,118.8,66.7,0.0,0.0,79.2,52.6,105.9,13
+2020,46,165.6,100.0,14.3,0.0,236.8,160.4,313.2,14

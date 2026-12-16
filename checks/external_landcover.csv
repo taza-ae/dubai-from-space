@@ -1,0 +1,10 @@
+product,year,trees_km2,grass_km2,crops_km2,mangroves_km2,shrubs_km2,trees_grass_crops_mangroves_km2,taza_green_km2
+ESA WorldCover v1/v2,2020,25.7,10.9,12.0,0.0,27.9,48.6,165.64
+ESA WorldCover v1/v2,2021,47.2,12.8,15.0,0.3,59.7,75.4,142.09
+Impact Observatory LULC v02,2017,0.2,,25.7,0.2,990.0,26.2,131.1
+Impact Observatory LULC v02,2018,0.2,,25.6,0.1,1043.8,26.0,127.01
+Impact Observatory LULC v02,2019,0.3,,22.8,0.2,1071.9,23.3,143.03
+Impact Observatory LULC v02,2020,0.4,,23.1,0.2,1187.6,23.7,165.64
+Impact Observatory LULC v02,2021,0.2,,22.3,0.2,1219.1,22.7,142.09
+Impact Observatory LULC v02,2022,0.3,,22.8,0.3,1260.6,23.3,163.39
+Impact Observatory LULC v02,2023,0.5,,19.9,0.2,1341.1,20.5,181.96

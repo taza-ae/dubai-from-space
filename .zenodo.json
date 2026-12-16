@@ -1,0 +1,25 @@
+{
+  "title": "Dubai from space: green area every year since 1984 and built-up surface since 1975",
+  "upload_type": "dataset",
+  "description": "<p>How the mainland Dubai emirate turned from sand into city, and how green it became. Green area for every dry season (May to October) since 1984 from Landsat 4, 5, 7, 8 and 9 (USGS, 30 m), with the sensors harmonised and cross-calibrated on Dubai's own pixels; built-up surface for every five-year epoch 1975-2030 from the European Commission's GHSL GHS-BUILT-S R2023A, with observed, interpolated and projected epochs kept apart. Totals for the whole region and a regular 1 km grid, every scene listed, and the checks behind the numbers.</p><p>Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city (https://taza.ae). Landsat imagery courtesy of the U.S. Geological Survey. GHSL (c) European Union, CC BY 4.0. Data, pictures and text CC BY 4.0, code MIT.</p>",
+  "creators": [
+    {
+      "name": "Taza"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Dubai",
+    "UAE",
+    "urban growth",
+    "urban green",
+    "NDVI",
+    "built-up area",
+    "GHSL",
+    "Landsat",
+    "remote sensing",
+    "open data"
+  ]
+}
