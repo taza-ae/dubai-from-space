@@ -7,14 +7,15 @@
     sync.py NAME --upload hf,kaggle,notebook
     sync.py NAME --check              compare what is live with the build
 
-NAME is a folder in ../editions holding edition.json, card.md and notebook.py.
-Tokens are read from the environment or from project/huggingface.env and project/kaggle.env
+NAME is a folder in ../editions holding edition.json, columns.json, card.md and notebook.py.
+Tokens are read from the environment or from the files named in EDITIONS_ENV, separated by ":"
 (HF_TOKEN; KAGGLE_USERNAME + KAGGLE_KEY or KAGGLE_API_TOKEN). They are never printed.
 """
 import argparse
 import csv
 import fnmatch
 import glob
+import gzip
 import io
 import json
 import os
@@ -22,14 +23,14 @@ import re
 import shutil
 import sys
 import tarfile
+import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 EDITIONS = os.environ.get("EDITIONS_DIR") or os.path.join(ROOT, "editions")
 BUILD = os.environ.get("BUILD_DIR") or os.path.join(ROOT, "build")
-PROJECT = os.path.abspath(os.path.join(ROOT, "..", ".."))
-ENV_FILES = [os.path.join(PROJECT, "huggingface.env"), os.path.join(PROJECT, "kaggle.env")]
+ENV_FILES = [f for f in os.environ.get("EDITIONS_ENV", "").split(":") if f]
 UA = {"User-Agent": "taza-dataset-sync"}
 
 
@@ -131,7 +132,10 @@ def hf_header(ed, src):
     lines = ["---"]
     for k, v in ed["licence"]["hf"].items():
         lines.append(f"{k}: {v}")
-    lines += ["language:", "- en", "- ar", f"pretty_name: {ed['pretty_name']}", "size_categories:", f"- {ed['hf_size']}", "tags:"]
+    lines += ["language:", "- en", "- ar", f"pretty_name: {ed['pretty_name']}", "size_categories:", f"- {ed['hf_size']}"]
+    if ed.get("hf_task_categories"):
+        lines += ["task_categories:"] + [f"- {t}" for t in ed["hf_task_categories"]]
+    lines.append("tags:")
     lines += [f"- {t}" for t in ed["hf_tags"]]
     lines.append("configs:")
     for c in ed["hf_configs"]:
@@ -169,7 +173,52 @@ def ed_github_url(ed):
     return f"https://github.com/{ed['github']}"
 
 
+# ---------- file and column descriptions (Kaggle) ----------
+
+def column_type(values):
+    seen = [v for v in values if v != ""]
+    if seen and all(re.fullmatch(r"-?\d+(\.\d+)?", v) for v in seen):
+        return "numeric"
+    if seen and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) for v in seen):
+        return "datetime"
+    return "string"
+
+
+def kaggle_name(base):
+    """Kaggle unpacks a gzip CSV on upload and keeps it under the name without .gz."""
+    return base[:-3] if base.endswith(".csv.gz") else base
+
+
+def resources(name, folder):
+    """Every file of the Kaggle folder with its description; tables with every column in file order."""
+    path = os.path.join(EDITIONS, name, "columns.json")
+    if not os.path.exists(path):
+        return []
+    told, out = json.load(open(path, encoding="utf-8")), []
+    for base in sorted(os.listdir(folder)):
+        if base not in told:
+            sys.exit(f"{name}: columns.json has no description of {base}")
+        item = {"path": kaggle_name(base), "description": told[base]["description"]}
+        if base.endswith((".csv", ".csv.gz")):
+            opener = gzip.open if base.endswith(".gz") else open
+            with opener(os.path.join(folder, base), "rt", encoding="utf-8-sig", newline="") as f:
+                head, *rows = list(csv.reader(f))
+            lost = [c for c in head if c not in told[base]["columns"]]
+            if lost:
+                sys.exit(f"{name}: columns.json has no description of {base} {lost}")
+            item["schema"] = {"fields": [
+                {"name": c, "description": told[base]["columns"][c], "type": column_type([r[i] for r in rows])}
+                for i, c in enumerate(head)
+            ]}
+        out.append(item)
+    return out
+
+
 # ---------- notebook ----------
+
+def notebook_slug(ed):
+    return re.sub(r"[^a-z0-9]+", "-", ed["notebook_title"].lower()).strip("-")
+
 
 def py_to_ipynb(path):
     import nbformat
@@ -205,6 +254,9 @@ def py_to_ipynb(path):
 def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
     ed = json.load(open(os.path.join(EDITIONS, name, "edition.json"), encoding="utf-8"))
     card = open(os.path.join(EDITIONS, name, "card.md"), encoding="utf-8").read()
+    for key, low, high in (("title", 6, 50), ("subtitle", 20, 80), ("notebook_title", 5, 50)):  # Kaggle's limits
+        if key in ed and not low <= len(ed[key]) <= high:
+            sys.exit(f"{name}: {key} has {len(ed[key])} characters, Kaggle takes {low} to {high}")
     if src is None:
         ref = ref or latest_release(ed["github"])
         src = fetch_source(ed["github"], ref, os.path.join(BUILD, name, "src"))
@@ -261,6 +313,11 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         if base in seen:
             sys.exit(f"two files named {base}: {seen[base]} and {rel}")
         seen[base] = rel
+        if base.endswith(".csv.gz"):
+            # Kaggle unpacks gzip CSVs on upload; send them unpacked so names and descriptions agree
+            with gzip.open(os.path.join(src, rel), "rb") as fi, open(os.path.join(kg, base[:-3]), "wb") as fo:
+                shutil.copyfileobj(fi, fo)
+            continue
         shutil.copy2(os.path.join(src, rel), os.path.join(kg, base))
     open(os.path.join(kg, "NOTICE"), "w", encoding="utf-8").write(notice(ed, ref, src))
     desc = render(card, "kaggle", src, ctx)
@@ -272,6 +329,9 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         "keywords": ed["kaggle_keywords"],
         "description": desc,
         "isPrivate": False,
+        "resources": resources(name, kg),
+        "expectedUpdateFrequency": ed.get("update_frequency", "not specified"),
+        "userSpecifiedSources": ed.get("sources", ""),
     }
     json.dump(meta, open(os.path.join(kg, "dataset-metadata.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
@@ -287,7 +347,7 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         fname = f"{name}-starter.ipynb"
         nbformat.write(nb, os.path.join(kn, fname))
         kmeta = {
-            "id": f"{kaggle_user}/{name}-starter",
+            "id": f"{kaggle_user}/{notebook_slug(ed)}",  # Kaggle wants the address to match the title
             "title": ed["notebook_title"],
             "code_file": fname,
             "language": "python",
@@ -298,7 +358,7 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
             "dataset_sources": [f"{kaggle_user}/{name}"],
             "competition_sources": [],
             "kernel_sources": [],
-            "keywords": ed["kaggle_keywords"][:5],
+            "keywords": ed.get("notebook_tags") or ed["kaggle_keywords"][:5],
         }
         json.dump(kmeta, open(os.path.join(kn, "kernel-metadata.json"), "w", encoding="utf-8"), indent=2)
     log(f"built {os.path.relpath(os.path.join(BUILD, name), ROOT)}: hf {len(os.listdir(hf))} entries, kaggle {len(os.listdir(kg))} files")
@@ -312,14 +372,14 @@ def hf_api():
 
     tok = os.environ.get("HF_TOKEN")
     if not tok:
-        sys.exit("HF_TOKEN missing (project/huggingface.env)")
+        sys.exit("HF_TOKEN missing")
     api = HfApi(token=tok)
     return api, api.whoami()["name"]
 
 
 def kaggle_api():
     if not (os.environ.get("KAGGLE_API_TOKEN") or (os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"))):
-        sys.exit("Kaggle token missing (project/kaggle.env)")
+        sys.exit("Kaggle token missing")
     if os.environ.get("KAGGLE_API_TOKEN"):
         # kaggle<1.8 insists on username+key in authenticate(); its HTTP client then prefers KAGGLE_API_TOKEN
         os.environ.setdefault("KAGGLE_USERNAME", "tazaae")
@@ -353,13 +413,25 @@ def kaggle_metadata_update(api, ref_id, meta_path):
     """kaggle 1.7.x dataset_metadata_update double-decodes the file and the update call wants
     display licence names ("CC BY 4.0"), unlike create ("CC-BY-4.0"); call the SDK directly."""
     from kagglesdk.datasets.types.dataset_api_service import ApiUpdateDatasetMetadataRequest
-    from kagglesdk.datasets.types.dataset_types import DatasetSettings
+    from kagglesdk.datasets.types.dataset_types import DatasetSettings, DatasetSettingsFile
+    from kagglesdk.kaggle_object import FieldMetadata, PredefinedSerializer
+
+    # two fields that the API takes and this version of the SDK does not list yet
+    for wire, attr in (("expectedUpdateFrequency", "expected_update_frequency"), ("userSpecifiedSources", "user_specified_sources")):
+        if not hasattr(DatasetSettings, attr):
+            setattr(DatasetSettings, attr, None)
+            DatasetSettings._fields.append(FieldMetadata(wire, attr, attr, str, None, PredefinedSerializer(), optional=True))
 
     meta = json.load(open(meta_path, encoding="utf-8"))
     st = DatasetSettings()
     st.title, st.subtitle, st.description, st.is_private = meta["title"], meta["subtitle"], meta["description"], False
     st.licenses = [api._new_license(KAGGLE_UPDATE_LICENCE.get(l["name"], l["name"])) for l in meta["licenses"]]
     st.keywords = meta.get("keywords") or []
+    st.data = [DatasetSettingsFile.from_dict({
+        "name": r["path"], "description": r["description"], "columns": r.get("schema", {}).get("fields", []),
+    }) for r in meta.get("resources", [])]
+    st.expected_update_frequency = meta.get("expectedUpdateFrequency") or None
+    st.user_specified_sources = meta.get("userSpecifiedSources") or None
     req = ApiUpdateDatasetMetadataRequest()
     req.owner_slug, req.dataset_slug = ref_id.split("/")
     req.settings = st
@@ -367,6 +439,20 @@ def kaggle_metadata_update(api, ref_id, meta_path):
         errors = k.datasets.dataset_api_client.update_dataset_metadata(req).errors
     if errors:
         sys.exit(f"kaggle metadata update refused: {errors}")
+
+
+def kaggle_wait_ready(api, ref_id, first=45, limit=600):
+    """Kaggle drops file descriptions sent while a new version is still being processed."""
+    time.sleep(first)
+    end = time.time() + limit
+    while time.time() < end:
+        try:
+            if "ready" in str(api.dataset_status(ref_id)).lower():
+                return
+        except Exception:
+            pass  # a new dataset is not visible at once
+        time.sleep(15)
+    sys.exit(f"kaggle: {ref_id} not ready after {limit} s, descriptions not sent")
 
 
 def upload_kaggle(name, ed, ref, kaggle_user):
@@ -380,7 +466,6 @@ def upload_kaggle(name, ed, ref, kaggle_user):
         exists = False
     if exists:
         api.dataset_create_version(folder, version_notes=f"Sync from GitHub release {ref}", dir_mode="skip")
-        kaggle_metadata_update(api, ref_id, os.path.join(folder, "dataset-metadata.json"))
     else:
         try:
             api.dataset_create_new(folder, public=True, dir_mode="skip")
@@ -393,13 +478,22 @@ def upload_kaggle(name, ed, ref, kaggle_user):
             json.dump(meta, open(meta_p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             log("kaggle: licence name refused, used fallback", ed["licence"]["kaggle_fallback"])
             api.dataset_create_new(folder, public=True, dir_mode="skip")
+    kaggle_wait_ready(api, ref_id)
+    kaggle_metadata_update(api, ref_id, os.path.join(folder, "dataset-metadata.json"))
     log(f"kaggle: https://www.kaggle.com/datasets/{ref_id}")
 
 
 def upload_notebook(name, kaggle_user):
+    if not os.path.isdir(os.path.join(BUILD, name, "notebook")):
+        log("kaggle notebook: this edition has none")
+        return
     api = kaggle_api()
-    api.kernels_push(os.path.join(BUILD, name, "notebook"))
-    log(f"kaggle notebook: https://www.kaggle.com/code/{kaggle_user}/{name}-starter")
+    r = api.kernels_push(os.path.join(BUILD, name, "notebook"))
+    if getattr(r, "error", ""):
+        sys.exit(f"kaggle notebook: {r.error}")
+    if getattr(r, "invalidTags", None) or getattr(r, "invalid_tags", None):
+        log(f"kaggle notebook: tags refused: {getattr(r, 'invalidTags', None) or r.invalid_tags}")
+    log(f"kaggle notebook: {r.url}")
 
 
 # ---------- check ----------
@@ -425,9 +519,9 @@ def check(name, hf_user, kaggle_user):
         ok = False
     try:
         api = kaggle_api()
-        files = api.dataset_list_files(f"{kaggle_user}/{name}").files
+        files = api.dataset_list_files(f"{kaggle_user}/{name}", page_size=200).files
         names = sorted(f.name for f in files)
-        want_k = sorted(f for f in os.listdir(os.path.join(BUILD, name, "kaggle")) if f != "dataset-metadata.json")
+        want_k = sorted(kaggle_name(f) for f in os.listdir(os.path.join(BUILD, name, "kaggle")) if f != "dataset-metadata.json")
         missing = set(want_k) - set(names)
         log(f"kaggle: {len(names)} files" + (f", missing {sorted(missing)}" if missing else ""))
         ok &= not missing

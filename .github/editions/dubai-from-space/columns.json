@@ -1,0 +1,245 @@
+{
+ "green_by_year.csv": {
+  "description": "One row per dry season, 1984 and 1986-2026: green area of mainland Dubai and its waters seen by Landsat (median of up to 10 clear dates, vegetation where NDVI is above 0.20 and not water), inside and outside the 2020 city footprint.",
+  "columns": {
+   "year": "Year of the dry season",
+   "green_km2": "Green area, whole region (km²)",
+   "green_in_city_km2": "Green area inside the city footprint: 1 km windows at least 5% built in GHSL 2020 (km²)",
+   "green_outside_city_km2": "Green area outside that footprint: farms, plantations, desert shrubs (km²)",
+   "land_km2": "Land area that year, everything not classed as water (km²)",
+   "green_share_of_land_pct": "Green area as a share of land (%)",
+   "water_km2": "Water area that year (km²)",
+   "dates": "Clear Landsat dates combined that year",
+   "window": "Months searched: May-Oct, or Apr-Nov when May-Oct had under 3 clear dates",
+   "sensors": "Landsat satellites used (L4, L5, L7, L8, L9)",
+   "median_clear_obs": "Median number of clear looks per pixel",
+   "unseen_pct": "Share of the region never seen clear that year (%)",
+   "filled_from_previous_year_pct": "Share of the region whose class was carried over from the year before (%)",
+   "green_km2_3yr_mean": "Centred three-year mean of green_km2; read this for trends (km²)",
+   "note": "Remarks on the year"
+  }
+ },
+ "threshold_sensitivity.csv": {
+  "description": "Green area every year at six NDVI lines from 0.15 to 0.40, to show how much the line changes the area and how little it changes the growth.",
+  "columns": {
+   "year": "Year of the dry season",
+   "ndvi_gt_0.15_km2": "Area with NDVI above 0.15, water left out (km²)",
+   "ndvi_gt_0.20_km2": "Area with NDVI above 0.20, water left out (km²)",
+   "ndvi_gt_0.25_km2": "Area with NDVI above 0.25, water left out (km²)",
+   "ndvi_gt_0.30_km2": "Area with NDVI above 0.30, water left out (km²)",
+   "ndvi_gt_0.35_km2": "Area with NDVI above 0.35, water left out (km²)",
+   "ndvi_gt_0.40_km2": "Area with NDVI above 0.40, water left out (km²)"
+  }
+ },
+ "built_by_epoch.csv": {
+  "description": "Built-up surface of the same region from GHSL GHS-BUILT-S R2023A (European Commission JRC) for every five-year epoch 1975-2030, marked observed, interpolated or projected.",
+  "columns": {
+   "epoch": "GHSL epoch",
+   "kind": "observed (1975, 1990, 2000), interpolated by GHSL, or projected (2025, 2030)",
+   "built_km2": "Ground covered by buildings in the whole region (km²)",
+   "built_inside_2017_boundary_km2": "The same inside the 2017 land boundary of the emirate, without later islands (km²)",
+   "note": "Remarks, such as the 1975 Jebel Ali excess"
+  }
+ },
+ "cells.csv": {
+  "description": "The 1 km grid: 5,226 squares of UTM zone 40N named E{km east}N{km north}, with centre and the area inside the region.",
+  "columns": {
+   "cell": "Square id, e.g. E330N2786 = 330-331 km east, 2,786-2,787 km north in UTM 40N",
+   "lon": "Longitude of the square's centre (WGS84)",
+   "lat": "Latitude of the square's centre (WGS84)",
+   "region_ha": "Area of the square inside the region, 98-104 ha for a full square because of the 30 m pixel grid (ha)"
+  }
+ },
+ "green_ha_by_year.csv": {
+  "description": "Green area of every 1 km square for every dry season, in hectares.",
+  "columns": {
+   "cell": "Square id, as in cells.csv",
+   "1984": "Green area in the 1984 dry season (ha)",
+   "1986": "Green area in the 1986 dry season (ha)",
+   "1987": "Green area in the 1987 dry season (ha)",
+   "1988": "Green area in the 1988 dry season (ha)",
+   "1989": "Green area in the 1989 dry season (ha)",
+   "1990": "Green area in the 1990 dry season (ha)",
+   "1991": "Green area in the 1991 dry season (ha)",
+   "1992": "Green area in the 1992 dry season (ha)",
+   "1993": "Green area in the 1993 dry season (ha)",
+   "1994": "Green area in the 1994 dry season (ha)",
+   "1995": "Green area in the 1995 dry season (ha)",
+   "1996": "Green area in the 1996 dry season (ha)",
+   "1997": "Green area in the 1997 dry season (ha)",
+   "1998": "Green area in the 1998 dry season (ha)",
+   "1999": "Green area in the 1999 dry season (ha)",
+   "2000": "Green area in the 2000 dry season (ha)",
+   "2001": "Green area in the 2001 dry season (ha)",
+   "2002": "Green area in the 2002 dry season (ha)",
+   "2003": "Green area in the 2003 dry season (ha)",
+   "2004": "Green area in the 2004 dry season (ha)",
+   "2005": "Green area in the 2005 dry season (ha)",
+   "2006": "Green area in the 2006 dry season (ha)",
+   "2007": "Green area in the 2007 dry season (ha)",
+   "2008": "Green area in the 2008 dry season (ha)",
+   "2009": "Green area in the 2009 dry season (ha)",
+   "2010": "Green area in the 2010 dry season (ha)",
+   "2011": "Green area in the 2011 dry season (ha)",
+   "2012": "Green area in the 2012 dry season (ha)",
+   "2013": "Green area in the 2013 dry season (ha)",
+   "2014": "Green area in the 2014 dry season (ha)",
+   "2015": "Green area in the 2015 dry season (ha)",
+   "2016": "Green area in the 2016 dry season (ha)",
+   "2017": "Green area in the 2017 dry season (ha)",
+   "2018": "Green area in the 2018 dry season (ha)",
+   "2019": "Green area in the 2019 dry season (ha)",
+   "2020": "Green area in the 2020 dry season (ha)",
+   "2021": "Green area in the 2021 dry season (ha)",
+   "2022": "Green area in the 2022 dry season (ha)",
+   "2023": "Green area in the 2023 dry season (ha)",
+   "2024": "Green area in the 2024 dry season (ha)",
+   "2025": "Green area in the 2025 dry season (ha)",
+   "2026": "Green area in the 2026 dry season (ha)"
+  }
+ },
+ "built_ha_by_epoch.csv": {
+  "description": "GHSL built-up surface of every 1 km square for every epoch, in hectares (2025 and 2030 are projections).",
+  "columns": {
+   "cell": "Square id, as in cells.csv",
+   "1975": "Built-up surface at the 1975 epoch (ha)",
+   "1980": "Built-up surface at the 1980 epoch (ha)",
+   "1985": "Built-up surface at the 1985 epoch (ha)",
+   "1990": "Built-up surface at the 1990 epoch (ha)",
+   "1995": "Built-up surface at the 1995 epoch (ha)",
+   "2000": "Built-up surface at the 2000 epoch (ha)",
+   "2005": "Built-up surface at the 2005 epoch (ha)",
+   "2010": "Built-up surface at the 2010 epoch (ha)",
+   "2015": "Built-up surface at the 2015 epoch (ha)",
+   "2020": "Built-up surface at the 2020 epoch (ha)",
+   "2025": "Built-up surface at the 2025 epoch (ha)",
+   "2030": "Built-up surface at the 2030 epoch (ha)"
+  }
+ },
+ "scenes.csv": {
+  "description": "Every one of the 718 Landsat Collection 2 Level-2 scenes combined into the yearly pictures (WRS path 160, rows 42 and 43).",
+  "columns": {
+   "year": "Year of the dry season",
+   "window": "Months searched that year",
+   "date": "Acquisition date",
+   "scene_id": "USGS Landsat product id",
+   "platform": "Satellite",
+   "wrs_row": "WRS-2 row (path 160)",
+   "cloud_cover": "Cloud cover of the scene as published by USGS (%)"
+  }
+ },
+ "desert_ndvi.csv": {
+  "description": "Desert test: NDVI of open desert boxes each year (pixels within 300 m of GHSL 2030 built-up left out), to show that bare sand stays below the green line.",
+  "columns": {
+   "year": "Year",
+   "pixels": "Desert pixels tested",
+   "ndvi_median": "Median NDVI",
+   "ndvi_p99": "99th percentile NDVI",
+   "ndvi_p999": "99.9th percentile NDVI",
+   "ndvi_max": "Highest NDVI",
+   "share_above_0.100_pct": "Share of desert pixels with NDVI above 0.100 (%)",
+   "share_above_0.125_pct": "Share of desert pixels with NDVI above 0.125 (%)",
+   "share_above_0.150_pct": "Share of desert pixels with NDVI above 0.150 (%)",
+   "share_above_0.175_pct": "Share of desert pixels with NDVI above 0.175 (%)",
+   "share_above_0.200_pct": "Share of desert pixels with NDVI above 0.200 (%)"
+  }
+ },
+ "external_landcover.csv": {
+  "description": "Comparison with ESA WorldCover and Impact Observatory land cover over the same region.",
+  "columns": {
+   "product": "Land-cover product",
+   "year": "Year",
+   "trees_km2": "Tree class (km²)",
+   "grass_km2": "Grass or rangeland class (km²)",
+   "crops_km2": "Crop class (km²)",
+   "mangroves_km2": "Mangrove or flooded vegetation class (km²)",
+   "shrubs_km2": "Shrub class (km²)",
+   "trees_grass_crops_mangroves_km2": "Sum of the vegetation classes compared (km²)",
+   "taza_green_km2": "Green area in this dataset that year (km²)"
+  }
+ },
+ "eye_accuracy.csv": {
+  "description": "Eye check: user's accuracy and a stratified estimate of green area with 95% interval (Olofsson et al. 2014) for 1990, 2005, 2015 and 2020.",
+  "columns": {
+   "year": "Year checked",
+   "points": "Points labelled (unsure ones left out)",
+   "mapped_green_km2": "Green area in this dataset (km²)",
+   "users_accuracy_green_pct": "Mapped green points confirmed green by eye (%)",
+   "green_found_in_edge_stratum_pct": "Points in the 150 m ring around mapped green that were green (%)",
+   "green_found_in_other_stratum_pct": "Points elsewhere that were green (%)",
+   "estimated_green_km2": "Stratified estimate of green area (km²)",
+   "ci95_low_km2": "Lower end of the 95% interval (km²)",
+   "ci95_high_km2": "Upper end of the 95% interval (km²)",
+   "unsure": "Points marked unsure and left out"
+  }
+ },
+ "eye_labels.csv": {
+  "description": "The labels given by eye to each random point: green, not or unsure.",
+  "columns": {
+   "point": "Point number, as in eye_sample.csv",
+   "label": "green, not or unsure"
+  }
+ },
+ "eye_sample.csv": {
+  "description": "The stratified random points of the eye check: 100 in mapped green, 100 in a 150 m ring around it, 40 elsewhere.",
+  "columns": {
+   "point": "Point number",
+   "year": "Year checked",
+   "stratum": "green, edge (150 m ring) or other",
+   "row": "Pixel row on the 30 m grid of the region",
+   "col": "Pixel column on that grid",
+   "stratum_px": "Pixels in that stratum that year, for the weights"
+  }
+ },
+ "harmonisation.csv": {
+  "description": "Sensor calibration test: green area seen by two Landsat satellites in the same season, before and after the correction, with years left out of the fit.",
+  "columns": {
+   "year": "Year where two satellites flew in the same season",
+   "sensor_a": "Older sensor",
+   "sensor_b": "Newer sensor",
+   "version": "Correction tested: Roy et al. 2016 only, plus the Dubai fit, or the Dubai fit left out of this year",
+   "dates_a": "Clear dates of sensor a",
+   "dates_b": "Clear dates of sensor b",
+   "pixels": "Pixels seen by both",
+   "green_a_km2_0.15": "Green area by sensor a at NDVI 0.15 (km²)",
+   "green_b_km2_0.15": "Green area by sensor b at NDVI 0.15 (km²)",
+   "b_minus_a_pct_0.15": "Difference b against a at NDVI 0.15 (%)",
+   "green_a_km2_0.20": "Green area by sensor a at NDVI 0.20 (km²)",
+   "green_b_km2_0.20": "Green area by sensor b at NDVI 0.20 (km²)",
+   "b_minus_a_pct_0.20": "Difference b against a at NDVI 0.20 (%)",
+   "green_a_km2_0.25": "Green area by sensor a at NDVI 0.25 (km²)",
+   "green_b_km2_0.25": "Green area by sensor b at NDVI 0.25 (km²)",
+   "b_minus_a_pct_0.25": "Difference b against a at NDVI 0.25 (%)",
+   "green_a_km2_0.30": "Green area by sensor a at NDVI 0.30 (km²)",
+   "green_b_km2_0.30": "Green area by sensor b at NDVI 0.30 (km²)",
+   "b_minus_a_pct_0.30": "Difference b against a at NDVI 0.30 (%)"
+  }
+ },
+ "harmonisation_fit.json": {
+  "description": "The fitted NDVI corrections between Landsat 5, 7 and 8 (slope, intercept, fit years)."
+ },
+ "METHOD.md": {
+  "description": "How every number is made, with the tests."
+ },
+ "FACTS.md": {
+  "description": "Ten short facts with period and source."
+ },
+ "GAPS.md": {
+  "description": "What is not covered or not yet checked."
+ },
+ "LICENSE.md": {
+  "description": "Licence: CC BY 4.0 for data, MIT for code."
+ },
+ "NOTICE": {
+  "description": "Credit lines for Landsat (USGS) and GHSL (European Commission)."
+ },
+ "CHANGELOG.md": {
+  "description": "Versions."
+ },
+ "CITATION.cff": {
+  "description": "How to cite."
+ },
+ "llms.txt": {
+  "description": "Summary for language models."
+ }
+}

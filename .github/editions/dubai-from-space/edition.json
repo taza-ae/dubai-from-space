@@ -3,28 +3,98 @@
   "github": "taza-ae/dubai-from-space",
   "doi": "",
   "title": "Dubai From Space: Green Area and Built-up Surface",
-  "subtitle": "Green area every dry season since 1984 and built-up surface since 1975, emirate and 1 km grid",
+  "subtitle": "Green area each dry season since 1984 and built-up surface since 1975",
   "pretty_name": "Dubai from space: green area and built-up surface",
   "licence": {
-    "hf": {"license": "cc-by-4.0"},
+    "hf": {
+      "license": "cc-by-4.0"
+    },
     "kaggle": "CC-BY-4.0",
     "kaggle_fallback": "other"
   },
-  "files": ["data/green_by_year.csv", "data/threshold_sensitivity.csv", "data/built_by_epoch.csv", "data/grid/*.csv", "scenes.csv", "checks/*.csv", "checks/*.json", "METHOD.md", "FACTS.md", "GAPS.md", "LICENSE.md", "NOTICE", "CHANGELOG.md", "CITATION.cff", "llms.txt"],
-  "hf_images": ["img/dubai-growing.webp", "img/green-by-year-light.svg"],
+  "files": [
+    "data/green_by_year.csv",
+    "data/threshold_sensitivity.csv",
+    "data/built_by_epoch.csv",
+    "data/grid/*.csv",
+    "scenes.csv",
+    "checks/*.csv",
+    "checks/*.json",
+    "METHOD.md",
+    "FACTS.md",
+    "GAPS.md",
+    "LICENSE.md",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "llms.txt"
+  ],
+  "hf_images": [
+    "img/dubai-growing.webp",
+    "img/green-by-year-light.svg"
+  ],
   "cover": ".github/social-preview.png",
-  "hf_tags": ["dubai", "uae", "urban-growth", "urban-green", "vegetation", "ndvi", "built-up-area", "ghsl", "remote-sensing", "landsat", "geospatial", "open-data", "tabular"],
+  "hf_tags": [
+    "dubai",
+    "uae",
+    "urban-growth",
+    "urban-green",
+    "vegetation",
+    "ndvi",
+    "built-up-area",
+    "ghsl",
+    "remote-sensing",
+    "landsat",
+    "geospatial",
+    "open-data",
+    "tabular"
+  ],
   "hf_size": "1K<n<10K",
   "hf_configs": [
-    {"config_name": "green_by_year", "data_files": "data/green_by_year.csv", "default": true},
-    {"config_name": "built_by_epoch", "data_files": "data/built_by_epoch.csv"},
-    {"config_name": "threshold_sensitivity", "data_files": "data/threshold_sensitivity.csv"},
-    {"config_name": "grid_green_ha_by_year", "data_files": "data/grid/green_ha_by_year.csv"},
-    {"config_name": "grid_built_ha_by_epoch", "data_files": "data/grid/built_ha_by_epoch.csv"},
-    {"config_name": "grid_cells", "data_files": "data/grid/cells.csv"},
-    {"config_name": "scenes", "data_files": "scenes.csv"}
+    {
+      "config_name": "green_by_year",
+      "data_files": "data/green_by_year.csv",
+      "default": true
+    },
+    {
+      "config_name": "built_by_epoch",
+      "data_files": "data/built_by_epoch.csv"
+    },
+    {
+      "config_name": "threshold_sensitivity",
+      "data_files": "data/threshold_sensitivity.csv"
+    },
+    {
+      "config_name": "grid_green_ha_by_year",
+      "data_files": "data/grid/green_ha_by_year.csv"
+    },
+    {
+      "config_name": "grid_built_ha_by_epoch",
+      "data_files": "data/grid/built_ha_by_epoch.csv"
+    },
+    {
+      "config_name": "grid_cells",
+      "data_files": "data/grid/cells.csv"
+    },
+    {
+      "config_name": "scenes",
+      "data_files": "scenes.csv"
+    }
   ],
-  "kaggle_keywords": ["geography", "earth and nature", "geospatial analysis", "asia", "tabular", "environment"],
+  "kaggle_keywords": [
+    "geography",
+    "earth and nature",
+    "geospatial analysis",
+    "asia",
+    "tabular",
+    "environment"
+  ],
   "notebook_title": "Dubai from space: starter notebook",
-  "credit_line": "Source: Taza (https://taza.ae), dubai-from-space"
+  "credit_line": "Source: Taza (https://taza.ae), dubai-from-space",
+  "notebook_tags": [
+    "geography",
+    "asia",
+    "beginner",
+    "pandas"
+  ]
 }

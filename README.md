@@ -210,8 +210,8 @@ Details in [`LICENSE.md`](LICENSE.md). USGS and the European Commission have not
 ## More open data from Taza
 
 - [dubai-coastline](https://github.com/taza-ae/dubai-coastline): Dubai's shoreline every year since 1984 and the land each island added.
-- [dubai-metro](https://github.com/taza-ae/dubai-metro): every Metro and tram line and station as GeoJSON, with opening dates and trips per station.
-- [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields): what Dubai homes earn after service charges, by area.
+- [dubai-islands](https://github.com/taza-ae/dubai-islands): every reclaimed island of Dubai measured from satellite pictures: when it rose, how big it is, its names.
+- [dubai-climate](https://github.com/taza-ae/dubai-climate): Dubai climate as felt at home, month by month since 1940: balcony evenings, hot nights, sea temperature.
 - [dubai-open-data-catalog](https://github.com/taza-ae/dubai-open-data-catalog): every dataset of the Dubai Data portal: publisher, columns and official link.
 - All of Taza's open data and tools: [github.com/taza-ae](https://github.com/taza-ae).
 
