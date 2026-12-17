@@ -16,6 +16,3 @@ What is not verified, or not done, in this release. Each item says what would cl
 6. **City footprint is fixed to 2020.** Green "inside the city" in early years includes desert that later became
    city. A moving footprint would need a built-up layer for every year, which GHSL does not give.
 7. **No winter series.** Only the dry season is measured. Winter green after rain is left out on purpose.
-8. **Hugging Face and Kaggle editions** are prepared in `.github/editions/` but not uploaded; the "Also on" links in the
-   README go live when they are.
-9. **The compare-two-years page** needs GitHub Pages turned on (source: `docs/` on `main`) before its link works.
