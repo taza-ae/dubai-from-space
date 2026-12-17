@@ -90,6 +90,7 @@
     "environment"
   ],
   "notebook_title": "Dubai from space: starter notebook",
+  "update_frequency": "annually",
   "sources": "Landsat Collection 2 surface reflectance (USGS), read from Microsoft Planetary Computer, and the Global Human Settlement Layer of the European Commission for built-up surface.",
   "credit_line": "Source: Taza (https://taza.ae), dubai-from-space",
   "notebook_tags": [

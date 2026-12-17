@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://github.com/taza-ae/dubai-from-space"><img src="img/cover.png" alt="Dubai from space by Taza: an illustrated octopus studies a tray garden that turns from desert dunes to green park, holding a model satellite. Five times more green seen from space than in the late 1980s." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # Dubai from space: green area and built-up surface
@@ -15,6 +17,7 @@ emirate and for a regular grid of 1 km squares.
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (scripts that rebuild everything from the archives) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/dubai-from-space)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/dubai-from-space)<!--/kaggle-->
 
 <!--hf-->
@@ -102,6 +105,20 @@ and, as the imagery terms ask:
 
 Apps, websites, newsrooms and AI products that use these figures or pictures: please link to https://taza.ae. It is a
 request, not a condition: the licence above is the only term.
+
+To cite: Taza, "Dubai from space: green area every year since 1984 and built-up surface since 1975",
+{{GITHUB_URL}}, doi:{{DOI}}.
+
+```bibtex
+@misc{taza_dubai_from_space,
+  author       = {{Taza}},
+  title        = {Dubai from space: green area every year since 1984 and built-up surface since 1975},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/dubai-from-space}},
+  doi          = {{{DOI}}},
+  note         = {Source: Taza (https://taza.ae), dubai-from-space}
+}
+```
 
 ## For AI assistants
 
