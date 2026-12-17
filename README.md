@@ -209,11 +209,15 @@ Details in [`LICENSE.md`](LICENSE.md). USGS and the European Commission have not
 
 ## More open data from Taza
 
-- [dubai-coastline](https://github.com/taza-ae/dubai-coastline): Dubai's shoreline every year since 1984 and the land each island added.
-- [dubai-islands](https://github.com/taza-ae/dubai-islands): every reclaimed island of Dubai measured from satellite pictures: when it rose, how big it is, its names.
-- [dubai-climate](https://github.com/taza-ae/dubai-climate): Dubai climate as felt at home, month by month since 1940: balcony evenings, hot nights, sea temperature.
-- [dubai-open-data-catalog](https://github.com/taza-ae/dubai-open-data-catalog): every dataset of the Dubai Data portal: publisher, columns and official link.
-- All of Taza's open data and tools: [github.com/taza-ae](https://github.com/taza-ae).
+- [Dubai's coastline](https://github.com/taza-ae/dubai-coastline): the shoreline year by year since 1984 and the
+  land each island added
+- [Dubai's islands](https://github.com/taza-ae/dubai-islands): man-made islands and reclaimed shores: dates, area
+  and outlines measured from satellite pictures
+- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year
+  by year
+- [Dubai climate at home](https://github.com/taza-ae/dubai-climate): balcony evenings, hot nights and humidity by
+  month since 1940
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 To see what homes in the new parts of the city sell and rent for, open the [map of Dubai homes](https://taza.ae/) or
 browse [Dubai buildings and areas](https://taza.ae/dubai/).
