@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.1
+
+- Hugging Face card: dataset name without a colon, so the card header reads. No data changed.
+
 ## v1.0.0
 
 First release.

@@ -163,7 +163,7 @@ Also on: [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-from-space
   title        = {Dubai from space: green area every year since 1984 and built-up surface since 1975},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-from-space}},
-  note         = {Version 1.0.0. Landsat imagery courtesy of the U.S. Geological Survey; GHSL (c) European Union}
+  note         = {Version 1.0.1. Landsat imagery courtesy of the U.S. Geological Survey; GHSL (c) European Union}
 }
 ```
 
