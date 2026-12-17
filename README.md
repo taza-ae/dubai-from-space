@@ -4,6 +4,8 @@
 
 # Dubai from space
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25318870.svg)](https://doi.org/10.5281/zenodo.25318870)
+
 **Dubai's green area grew about fivefold, from about 29 km² a year in 1987–89 to about 163 km² a year in 2021–23
 (Landsat, dry season, vegetation with NDVI above 0.20), while ground under buildings grew from 69 km² in 1990 to
 174 km² in 2020 (GHSL).**
@@ -152,7 +154,7 @@ whole following dry season. Green inside the city rose too, by less.
 
 **Can I have it by community?** No. The finest unit is the 1 km square, to keep the data neutral about places.
 
-Also on: [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-from-space) ·
+Also on: [Zenodo](https://doi.org/10.5281/zenodo.25318870) · [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-from-space) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-from-space) · [Taza research](https://taza.ae/research/)
 
 ## How to cite
@@ -163,6 +165,7 @@ Also on: [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-from-space
   title        = {Dubai from space: green area every year since 1984 and built-up surface since 1975},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-from-space}},
+  doi          = {10.5281/zenodo.25318870},
   note         = {Version 1.0.2. Landsat imagery courtesy of the U.S. Geological Survey; GHSL (c) European Union}
 }
 ```
