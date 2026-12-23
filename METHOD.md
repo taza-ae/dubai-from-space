@@ -42,7 +42,7 @@ Everything here is rebuilt by the scripts in `scripts/` from public satellite da
 6. **Green:** median NDVI above **0.20**, and not water.
 7. Area = pixels × 900 m².
 
-### 3. Harmonising the sensors
+## 3. Harmonising the sensors
 
 The sensors see red and near-infrared through different filters, so the same garden gives a different NDVI on
 Landsat 5, 7 and 8. Two steps:
@@ -73,7 +73,7 @@ Landsat 5, 7 and 8. Two steps:
    within ±8%; 2000 is +24% (Landsat 7 had five dates that summer). These are the size of the steps that remain at
    the sensor changes (1999, 2013): treat a jump of under 10% at those years as noise.
 
-### 4. Is 0.20 the right threshold for a desert?
+## 4. Is 0.20 the right threshold for a desert?
 
 - **Bare sand stays out.** Six 3 × 3 km boxes of open dunes (`checks/desert_boxes.jpg`, one row every five years).
   Roads, compounds and farms reached parts of three boxes after about 2015, so pixels within 300 m of anything GHSL
@@ -88,13 +88,13 @@ Landsat 5, 7 and 8. Two steps:
 - **Sensitivity:** `data/threshold_sensitivity.csv` gives the area at 0.15, 0.20, 0.25, 0.30, 0.35 and 0.40 for every
   year, so anyone can use another line.
 
-### 5. Inside and outside the city
+## 5. Inside and outside the city
 The city footprint is fixed: 30 m pixels whose surrounding ~1 km (33 × 33 pixels) has at least 5% built-up surface in
 GHSL's 2020 epoch. Green inside it is parks, gardens, golf courses, street trees and verges; green outside is farms,
 plantations, the Al Marmoom and Al Qudra planted areas and desert shrubs. A fixed footprint means the inside series
 also counts the desert that became city after 1984 (it had no green then).
 
-### 6. What "green area" means here
+## 6. What "green area" means here
 A 30 m pixel counts whole when its median NDVI is above 0.20. A pixel with a few trees and a lawn among villas can pass;
 a single row of palms along a road usually does not. So this is **area of pixels where vegetation dominates enough to
 be seen from 30 m**, not tree canopy. Products with other definitions give other numbers for the same place
