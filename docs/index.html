@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dubai from space: compare any two years · Taza</title>
 <meta name="description" content="Slide between two Landsat pictures of Dubai, 1984 to today, with the green layer on or off. Open data from Taza.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://taza-ae.github.io/dubai-from-space/">
 <style>
 :root{--ink:#0c213c;--ink2:#41566b;--mint:#7fd6c2;--green:#2ecc71;--bg:#f6f4ee;--card:#fff}
@@ -35,12 +36,13 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #9fb0bf;b
 .note{color:var(--ink2);font-size:14px}
 a{color:inherit}
 footer{margin-top:18px;font-size:14px;color:var(--ink2)}
+aside{margin:28px 0 16px;padding:18px 20px;border-left:4px solid #47bda2;background:rgba(104,181,166,.11);border-radius:0 14px 14px 0;font-size:16px;line-height:1.55}aside h2{font-size:1.2em;margin:0}aside p{margin:10px 0 0}aside a{text-decoration:underline;text-underline-offset:3px;color:inherit}
 </style>
 </head>
 <body>
 <main>
 <h1>Dubai from space</h1>
-<p class="lead">Drag the handle to compare any two years. Each picture is a dry-season median of Landsat scenes, 30 m. Green marks vegetation (NDVI above 0.20).</p>
+<p class="lead">I combined dry-season Landsat scenes into one picture per year at 30 m resolution. Drag the handle to compare years. I marked vegetation in green (NDVI above 0.20).</p>
 <div class="bar">
   <label>Left <select id="ya"></select></label>
   <label>Right <select id="yb"></select></label>
@@ -58,8 +60,13 @@ footer{margin-top:18px;font-size:14px;color:var(--ink2)}
   <div class="fact"><span id="fb"></span></div>
 </div>
 <p class="note" id="sensor"></p>
+<aside>
+<h2>What I see in the images</h2>
+<p>Try 2023 on the left and 2024 on the right. Outside the city I measured almost 30 km² more green after the April rains. In <a href="https://taza.ae/open-data/dubai-from-space/">my annual vegetation series</a> I separate that change from the green inside the city.</p>
+<p>For the islands, try 2005 and 2010. I measured a net gain of 43 km² across the coast in those five years. I explain how I traced the water’s edge in <a href="https://taza.ae/open-data/dubai-coastline/">my Dubai coastline study</a>.</p>
+</aside>
 <footer>
-<p>Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. <a href="https://taza.ae/">taza.ae</a></p>
+<p>I build the Taza property map and share the data I use to study Dubai. <a href="https://taza.ae/">taza.ae</a></p>
 <p>Data and method: <a href="https://github.com/taza-ae/dubai-from-space">github.com/taza-ae/dubai-from-space</a>. Landsat images courtesy of the U.S. Geological Survey, read from Microsoft Planetary Computer. Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.</p>
 </footer>
 </main>
