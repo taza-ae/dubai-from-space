@@ -51,13 +51,16 @@ From [`data/green_by_year.csv`](data/green_by_year.csv) (km²) and [`data/built_
 
 | Year | Green | inside city | outside city | 3-year mean | Clear dates | Sensors |
 |---|---:|---:|---:|---:|---:|---|
-| 1984 | 12.6 | 6.8 | 5.8 | – | 3 | Landsat 5 |
+| 1984 | 12.6 | 6.8 | 5.8 | 12.6 | 3 | Landsat 5 |
 | 1990 | 34.7 | 17.3 | 17.4 | 33.0 | 9 | Landsat 4, 5 |
 | 2000 | 53.0 | 27.4 | 25.6 | 53.4 | 10 | Landsat 5, 7 |
 | 2010 | 107.1 | 65.9 | 41.2 | 111.9 | 8 | Landsat 7 |
 | 2020 | 165.6 | 98.7 | 66.9 | 150.3 | 10 | Landsat 8 |
 | 2024 | 232.9 | 128.1 | 104.8 | 203.0 | 10 | Landsat 8, 9 |
-| 2026 | 210.2 | 114.4 | 95.8 | – | 10 | Landsat 8, 9 |
+| 2026 | 210.2 | 114.4 | 95.8 | 202.1 | 10 | Landsat 8, 9 |
+
+At the ends of the series the mean covers the years there are: 1984 alone (1985 has no usable scene) and 2025–26
+for 2026.
 
 | Epoch | Built-up surface, km² | Kind |
 |---|---:|---|
@@ -131,7 +134,7 @@ and projected epochs kept apart. Every step, number and test is in [`METHOD.md`]
 - **Single years jump by about ±10%** with haze, sensor steps and how well the plants did; use the three-year mean.
   1985 has no usable scene. 1984, 1986 and 2003 use a wider April–November window. 2024–2026 follow the April 2024
   rains, which greened desert hollows.
-- **Sensor steps.** After calibration the step at the change to Landsat 8 is within ±9% (left-one-year-out tests,
+- **Sensor steps.** After calibration the step at the change to Landsat 8 is within ±9% (leave-one-year-out tests,
   [`checks/harmonisation.csv`](checks/harmonisation.csv)).
 - **GHSL 1975 is too high for Dubai.** It already shows Jebel Ali port and town, about 10 km², which Landsat MSS shows
   as desert in 1973 and which were built in 1977–79 ([`checks/ghsl_1975_vs_mss.jpg`](checks/ghsl_1975_vs_mss.jpg)).
