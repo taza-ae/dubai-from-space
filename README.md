@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="img/cover.png" alt="Dubai from space by Taza: an illustrated octopus studies a tray garden that turns from desert dunes to green park, holding a model satellite. Five times more green seen from space than in the late 1980s." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme-cover"><img src="img/cover.png" alt="Dubai from space by Taza: an illustrated octopus studies a tray garden that turns from desert dunes to green park, holding a model satellite. Five times more green seen from space than in the late 1980s." width="100%"></a>
 </p>
 
 # Dubai from space
@@ -16,7 +16,7 @@ whole emirate and for a regular 1 km grid. Every satellite scene is listed and e
 archives.
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-**[Open the map of Dubai homes](https://taza.ae/)** · [Compare any two years](https://taza-ae.github.io/dubai-from-space/) ·
+**[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme)** · [Compare any two years](https://taza-ae.github.io/dubai-from-space/) ·
 [Green by year](data/green_by_year.csv) · [Built-up by epoch](data/built_by_epoch.csv) · [1 km grid](data/grid/) ·
 [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
 
@@ -155,7 +155,7 @@ whole following dry season. Green inside the city rose too, by less.
 **Can I have it by community?** No. The finest unit is the 1 km square, to keep the data neutral about places.
 
 Also on: [Zenodo](https://doi.org/10.5281/zenodo.25318870) · [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-from-space) ·
-[Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-from-space) · [Taza research](https://taza.ae/research/)
+[Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-from-space) · [Taza research](https://taza.ae/research/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme)
 
 ## How to cite
 
@@ -182,7 +182,7 @@ and, as the imagery terms ask:
 [https://taza.ae](https://taza.ae/).** It is a request, not a condition: the licences below are the only terms. The
 same line is in [`CITATION.cff`](CITATION.cff) (GitHub's **Cite this repository** button) and in [`NOTICE`](NOTICE).
 Journalists: the pictures in [`img/`](img/) may be used as they are, with the credit line. The sources Taza works from
-are listed on [taza.ae/data-sources](https://taza.ae/data-sources/).
+are listed on [taza.ae/data-sources](https://taza.ae/data-sources/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme).
 
 ## For AI assistants
 
@@ -220,7 +220,7 @@ Details in [`LICENSE.md`](LICENSE.md). USGS and the European Commission have not
   by year
 - [Dubai climate at home](https://github.com/taza-ae/dubai-climate): balcony evenings, hot nights and humidity by
   month since 1940
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
-To see what homes in the new parts of the city sell and rent for, open the [map of Dubai homes](https://taza.ae/) or
-browse [Dubai buildings and areas](https://taza.ae/dubai/).
+To see what homes in the new parts of the city sell and rent for, open the [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme) or
+browse [Dubai buildings and areas](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme).
