@@ -81,8 +81,9 @@ onto the Landsat 8 and 9 scale with the Roy et al. (2016) band transform and a c
 where two satellites flew in the same season, tested by leaving one year out. Built-up surface is GHSL GHS-BUILT-S
 R2023A summed over the same region and grid.
 
-Limits in short: "green" is vegetation seen from 30 m, not tree canopy, so ESA WorldCover finds two to three times
-less with its 10 m classes; a blind eye check against 10 m Sentinel-2 in 2020 confirmed every decided green point,
+Limits in short: "green" is vegetation seen from 30 m, not tree canopy, so ESA WorldCover finds about two to three and
+a half times less with its 10 m classes; a blind eye check against 10 m Sentinel-2 in 2020 confirmed every decided
+green point,
 while the 30 m pictures of earlier years can confirm only denser green, so read early years as a band between the
 area above NDVI 0.30 and above 0.20; GHSL's 1975 layer is too high for Dubai (it already shows Jebel Ali port, built
 in 1977–79), and its 2025 and 2030 epochs are projections. No community, district or building outlines are used or

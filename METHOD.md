@@ -108,8 +108,9 @@ be seen from 30 m**, not tree canopy. Products with other definitions give other
 
 The two WorldCover versions differ by 55% between consecutive years, which is a change of algorithm, not of Dubai.
 That is why this repo builds its own series with one method for 40 years instead of joining products. This repo's
-area is two to three times WorldCover's because a 30 m pixel of villa gardens, verges or sparse farm trees passes 0.20
-while a 10 m classifier calls most of it "built-up" or "bare"; see the eye check (8) for what that green is.
+area is about two to three and a half times WorldCover's because a 30 m pixel of villa gardens, verges or sparse farm
+trees passes 0.20 while a 10 m classifier calls most of it "built-up" or "bare"; see the eye check (8) for what that
+green is.
 
 ## 7. Built-up surface by epoch (GHSL)
 

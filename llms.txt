@@ -29,7 +29,8 @@ five times more; 4.9 to 5.7 times at any threshold from 0.15 to 0.35. Inside the
 projections; 1975 is too high for Dubai because it already shows Jebel Ali port, built 1977-79.
 
 "Green" means 30 m pixels where vegetation is strong enough to be seen from space, not tree canopy; ESA WorldCover
-finds two to three times less with its 10 m classes. Single years move by about 10%; use the three-year mean.
+finds about two to three and a half times less with its 10 m classes. Single years move by about 10%; use the
+three-year mean.
 
 ## About Taza
 
