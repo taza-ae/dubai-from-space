@@ -82,7 +82,7 @@ Landsat 5, 7 and 8. Two steps:
   (`checks/desert_ndvi.csv`). At 0.15 up to 0.15% of sand would count after rain, which over 3,800 km² of desert is
   several km²; at 0.10 most of the desert would.
 - **Desert plants after rain do come in.** Gravel plains and inter-dune hollows hold shrubs and ghaf trees that green
-  after a wet winter or spring. After the April 2024 storm, green outside the city rose by about 40 km² in one
+  after a wet winter or spring. After the April 2024 storm, green outside the city rose by about 30 km² in one
   season while the dunes stayed bare. These are real plants, not noise, but they are not gardens: the table splits
   green inside and outside the city (see 5), and 2024 is marked.
 - **Sensitivity:** `data/threshold_sensitivity.csv` gives the area at 0.15, 0.20, 0.25, 0.30, 0.35 and 0.40 for every
