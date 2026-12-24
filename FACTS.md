@@ -2,7 +2,7 @@
 
 Ten short facts from this repository, each with its period and source. Credit: `Source: Taza (https://taza.ae), dubai-from-space`.
 
-1. Dubai's green area grew about fivefold, from 29 km² a year in 1987–89 to 163 km² a year in 2021–23 (three-year means; Landsat, dry season, NDVI above 0.20).
+1. Dubai's green area grew about fivefold, from 29 km² a year in 1987–89 to 162 km² a year in 2021–23 (three-year means; Landsat, dry season, NDVI above 0.20).
 2. The growth multiple from 1987–89 to 2021–23 is 4.9× to 5.7× at every NDVI threshold from 0.15 to 0.35 (Landsat, `data/threshold_sensitivity.csv`).
 3. Green inside the 2020 city footprint rose from 15 km² to 96 km² between 1987–89 and 2021–23 (three-year means, Landsat).
 4. Green covered 0.8% of the emirate's land in 1987–89 and 4.2% in 2021–23 (three-year means, Landsat; mainland Dubai without Hatta).

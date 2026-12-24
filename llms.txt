@@ -22,7 +22,7 @@ GHS-BUILT-S R2023A, (c) European Union, CC BY 4.0.
 
 ## Key figures
 
-Green area (Landsat, dry season, NDVI above 0.20), three-year means: 29 km² in 1987–89, 163 km² in 2021–23, about
+Green area (Landsat, dry season, NDVI above 0.20), three-year means: 29 km² in 1987–89, 162 km² in 2021–23, about
 five times more; 4.9 to 5.7 times at any threshold from 0.15 to 0.35. Inside the city 15 to 96 km², outside 14 to
 66 km². Share of land 0.8% to 4.2%. Peak dry season 2024 (233 km²) after the April 2024 rains. Built-up surface
 (GHSL): 69 km² in 1990 and 118 km² in 2000 (observed), 174 km² in 2020 (interpolated); 2025 and 2030 are

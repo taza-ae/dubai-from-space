@@ -6,7 +6,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25318870.svg)](https://doi.org/10.5281/zenodo.25318870)
 
-**Dubai's green area grew about fivefold, from about 29 km² a year in 1987–89 to about 163 km² a year in 2021–23
+**Dubai's green area grew about fivefold, from about 29 km² a year in 1987–89 to about 162 km² a year in 2021–23
 (Landsat, dry season, vegetation with NDVI above 0.20), while ground under buildings grew from 69 km² in 1990 to
 174 km² in 2020 (GHSL).**
 
@@ -22,7 +22,7 @@ Taza is a Dubai company that makes a free map of Dubai homes and publishes open 
 
 ## Headline finding
 
-- **Green grew about 5× in 35 years.** The three-year mean of green area rose from 29 km² (1987–89) to 163 km²
+- **Green grew about 5× in 35 years.** The three-year mean of green area rose from 29 km² (1987–89) to 162 km²
   (2021–23). Where exactly the "green" line is drawn changes the area, but not the growth: at every NDVI threshold
   from 0.15 to 0.35 the multiple is 4.9× to 5.7× (`data/threshold_sensitivity.csv`).
 - **Most of it is the city's own.** Inside the 2020 city footprint green went from 15 km² to 96 km² (1987–89 to
@@ -130,7 +130,7 @@ and projected epochs kept apart. Every step, number and test is in [`METHOD.md`]
   against 10 m Sentinel-2 in 2020 every mapped green point that could be decided was vegetation, and the map misses
   thin strips more than it invents green. Against the 30 m pictures of 1990–2015 the eye could confirm only the denser
   green (NDVI above about 0.30). So read any single year as a band between the strict area (NDVI > 0.30, e.g. 60 km²
-  in 2021–23) and the mapped area (> 0.20, 163 km²); the growth multiple holds at both.
+  in 2021–23) and the mapped area (> 0.20, 162 km²); the growth multiple holds at both.
 - **Single years jump by about ±10%** with haze, sensor steps and how well the plants did; use the three-year mean.
   1985 has no usable scene. 1984, 1986 and 2003 use a wider April–November window. 2024–2026 follow the April 2024
   rains, which greened desert hollows.
@@ -144,7 +144,7 @@ and projected epochs kept apart. Every step, number and test is in [`METHOD.md`]
 ## FAQ
 
 **Is Dubai getting greener?** Yes. Vegetation seen from space covered about 29 km² a year in 1987–89 and about
-163 km² in 2021–23, about five times more, most of it parks, gardens, golf courses and verges inside the city.
+162 km² in 2021–23, about five times more, most of it parks, gardens, golf courses and verges inside the city.
 
 **Why are these numbers larger than ESA WorldCover's?** Different definitions. WorldCover classifies 10 m pixels and
 puts mixed garden pixels in "built-up"; this repo counts 30 m pixels where vegetation is strong enough to show (NDVI
@@ -169,7 +169,7 @@ Also on: [Zenodo](https://doi.org/10.5281/zenodo.25318870) · [Hugging Face](htt
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-from-space}},
   doi          = {10.5281/zenodo.25318870},
-  note         = {Version 1.0.2. Landsat imagery courtesy of the U.S. Geological Survey; GHSL (c) European Union}
+  note         = {Version 1.0.3. Landsat imagery courtesy of the U.S. Geological Survey; GHSL (c) European Union}
 }
 ```
 
@@ -197,7 +197,7 @@ are in [`FACTS.md`](FACTS.md); a summary for language models is in [`llms.txt`](
 
 <div dir="rtl">
 
-نمت المساحة الخضراء في دبي نحو خمسة أضعاف، من نحو 29 كم² سنوياً بين عامي 1987 و1989 إلى نحو 163 كم² سنوياً بين عامي
+نمت المساحة الخضراء في دبي نحو خمسة أضعاف، من نحو 29 كم² سنوياً بين عامي 1987 و1989 إلى نحو 162 كم² سنوياً بين عامي
 2021 و2023، وفق صور لاندسات في موسم الجفاف (الغطاء النباتي بمؤشر NDVI أعلى من 0.20). وارتفعت مساحة الأرض المغطاة
 بالمباني من 69 كم² في 1990 إلى 174 كم² في 2020 وفق بيانات GHSL. البيانات متاحة لكل سنة ولشبكة مربعات بطول 1 كم.
 

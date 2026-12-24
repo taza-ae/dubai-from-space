@@ -6,7 +6,7 @@
 
 # Dubai from space: green area and built-up surface
 
-**Dubai's green area grew about fivefold, from about 29 km² a year in 1987–89 to about 163 km² a year in 2021–23
+**Dubai's green area grew about fivefold, from about 29 km² a year in 1987–89 to about 162 km² a year in 2021–23
 (Landsat, dry season, vegetation with NDVI above 0.20), while ground under buildings grew from 69 km² in 1990 to
 174 km² in 2020 (GHSL).**
 
@@ -131,7 +131,7 @@ Research by Taza: https://taza.ae/research/.
 
 <div dir="rtl" lang="ar">
 
-نمت المساحة الخضراء في دبي نحو خمسة أضعاف، من نحو 29 كم² سنوياً بين عامي 1987 و1989 إلى نحو 163 كم² سنوياً بين عامي
+نمت المساحة الخضراء في دبي نحو خمسة أضعاف، من نحو 29 كم² سنوياً بين عامي 1987 و1989 إلى نحو 162 كم² سنوياً بين عامي
 2021 و2023، وفق صور لاندسات في موسم الجفاف (الغطاء النباتي بمؤشر NDVI أعلى من 0.20). وارتفعت مساحة الأرض المغطاة
 بالمباني من 69 كم² في 1990 إلى 174 كم² في 2020 وفق بيانات GHSL. البيانات متاحة لكل سنة ولشبكة مربعات بطول 1 كم.
 
