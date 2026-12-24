@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.3
+
+No change in the data tables.
+
+- **Green area in 2021–23 is 162 km² a year, not 163.** The mean of the three years is 162.48; the texts had rounded it
+  twice. The growth, about fivefold, is the same. A test now compares the texts with the table.
+- `METHOD.md`: after the April 2024 rains green outside the city rose by about 30 km², not 40, as the table shows; this
+  series finds two to three and a half times the green area of WorldCover, not two to three.
+- The starter notebook reads the tables of the release it came with.
+- Checks of the links and of the release number on every push.
+
 ## v1.0.2
 
 - First release archived on Zenodo, with a DOI. No change in the data.
