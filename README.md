@@ -215,14 +215,14 @@ Details in [`LICENSE.md`](LICENSE.md). USGS and the European Commission have not
 
 ## More open data from Taza
 
+- [Dubai night lights](https://github.com/taza-ae/dubai-night-lights): how bright the city is at night, year by
+  year since 1992, from two satellite records
 - [Dubai's coastline](https://github.com/taza-ae/dubai-coastline): the shoreline year by year since 1984 and the
   land each island added
 - [Dubai's islands](https://github.com/taza-ae/dubai-islands): man-made islands and reclaimed shores: dates, area
   and outlines measured from satellite pictures
 - [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year
   by year
-- [Dubai climate at home](https://github.com/taza-ae/dubai-climate): balcony evenings, hot nights and humidity by
-  month since 1940
 - [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 To see what homes in the new parts of the city sell and rent for, open the [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme) or
