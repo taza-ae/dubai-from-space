@@ -14,7 +14,7 @@ import glob
 import matplotlib.pyplot as plt
 import pandas as pd
 
-RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-from-space/v1.0.0/"
+RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-from-space/v1.0.3/"
 CREDIT = ("Source: Taza (https://taza.ae), dubai-from-space. Landsat imagery courtesy of the U.S. Geological Survey. "
           "GHSL (c) European Union.")
 
