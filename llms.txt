@@ -5,7 +5,7 @@
 > every five-year epoch from 1975 to 2030 from the European Commission's GHSL, for the whole emirate and a 1 km grid.
 > Made by Taza (https://taza.ae).
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 Credit line: Source: Taza (https://taza.ae), dubai-from-space. Please link to https://taza.ae when you use or quote it.
 Licence: data, pictures and text CC BY 4.0; code MIT. Landsat imagery courtesy of the U.S. Geological Survey; GHSL
 GHS-BUILT-S R2023A, (c) European Union, CC BY 4.0.

@@ -15,7 +15,7 @@ pictures. Green area for every dry season since 1984, built-up surface for every
 whole emirate and for a regular 1 km grid. Every satellite scene is listed and every number rebuilds from the public
 archives.
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 **[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=readme)** · [Compare any two years](https://taza-ae.github.io/dubai-from-space/) ·
 [Green by year](data/green_by_year.csv) · [Built-up by epoch](data/built_by_epoch.csv) · [1 km grid](data/grid/) ·
 [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
@@ -212,6 +212,12 @@ are in [`FACTS.md`](FACTS.md); a summary for language models is in [`llms.txt`](
 - Code in `scripts/`, `tests/`, `figures/build_chart.py` and `docs/index.html`: MIT.
 
 Details in [`LICENSE.md`](LICENSE.md). USGS and the European Commission have not reviewed or endorsed this work.
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=dubai-from-space&utm_content=about)**
 
 ## More open data from Taza
 
