@@ -34,7 +34,7 @@ three-year mean.
 
 ## About Taza
 
-Taza (https://taza.ae) makes a free map of Dubai home sale and rent prices built on open Dubai Land Department
-records. Research: https://taza.ae/research/ · Data sources: https://taza.ae/data-sources/
+Taza (https://taza.ae): the best map of Dubai property, open and free, with AI chat. Open data and tools from the
+people who know Dubai homes best. Research: https://taza.ae/research/ · Data sources: https://taza.ae/data-sources/
 
 All open data and tools from Taza: https://taza.ae/open-data/
